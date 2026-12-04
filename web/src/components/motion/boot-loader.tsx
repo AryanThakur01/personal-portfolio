@@ -17,35 +17,35 @@ const BOOT_LINES: BootLine[] = [
     sub: 'EFI/BIOS',
     msg: 'aryanthakur.dev runtime v2.14.0 (arm64)',
     status: 'INIT',
-    delay: 60,
+    delay: 40,
   },
   {
     ts: '0.019',
     sub: 'EDGE/CDN',
     msg: 'resolving cloudfront PoP · tls 1.3 handshake',
     status: 'OK',
-    delay: 190,
+    delay: 130,
   },
   {
     ts: '0.041',
     sub: 'HYDRATE',
     msg: 'mounting react@19 + tanstack router tree',
     status: 'OK',
-    delay: 340,
+    delay: 230,
   },
   {
     ts: '0.068',
     sub: 'TELEMETRY',
     msg: 'attaching scroll parallax & rAF pointer hooks',
     status: 'OK',
-    delay: 500,
+    delay: 340,
   },
   {
     ts: '0.094',
     sub: 'EXEC',
     msg: '/usr/bin/aryanthakur --interactive',
     status: 'READY',
-    delay: 670,
+    delay: 460,
   },
 ];
 
@@ -67,7 +67,7 @@ export function BootLoader() {
     sfx.bootBeep();
     setTimeout(() => {
       finishBoot();
-    }, 340);
+    }, 220);
   }, [finishBoot]);
 
   useEffect(() => {
@@ -98,7 +98,7 @@ export function BootLoader() {
     });
 
     // Auto-complete cleanly right after last line
-    timers.push(setTimeout(dismiss, 980));
+    timers.push(setTimeout(dismiss, 700));
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
@@ -125,10 +125,11 @@ export function BootLoader() {
       className="fixed inset-0 z-[9999999] bg-bg flex items-center justify-center px-5 cursor-pointer select-none overflow-hidden"
       style={{
         opacity: exiting ? 0 : 1,
-        transform: exiting ? 'translate3d(0, -14px, 0) scale(1.01)' : 'none',
+        transform: exiting ? 'translate3d(0, -10px, 0)' : 'none',
         clipPath: exiting ? 'inset(0 0 100% 0)' : 'inset(0 0 0% 0)',
+        pointerEvents: exiting ? 'none' : 'auto',
         transition:
-          'opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1), clip-path 340ms cubic-bezier(0.77, 0, 0.175, 1)',
+          'opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1), clip-path 220ms cubic-bezier(0.77, 0, 0.175, 1)',
       }}>
       {/* Subtle grid + scanlines */}
       <div

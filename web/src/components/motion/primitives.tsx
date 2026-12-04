@@ -211,14 +211,22 @@ export function Typewriter({
   const done = !fxEnabled || count >= text.length;
 
   return (
-    <span className={className}>
-      {output}
-      {!done && (
-        <span
-          className="inline-block w-[0.55ch] h-[1em] bg-accent align-middle ml-0.5"
-          style={{ animation: 'blink 0.8s step-end infinite' }}
-        />
-      )}
+    <span className={cn('inline-grid align-top', className)}>
+      {/* Ghost copy reserves exact multi-line width/height so typing never shifts surrounding UI */}
+      <span
+        aria-hidden="true"
+        className="invisible select-none col-start-1 row-start-1 pointer-events-none">
+        {text}
+      </span>
+      <span className="col-start-1 row-start-1">
+        {output}
+        {!done && (
+          <span
+            className="inline-block w-[0.55ch] h-[1em] bg-accent align-middle ml-0.5"
+            style={{ animation: 'blink 0.8s step-end infinite' }}
+          />
+        )}
+      </span>
     </span>
   );
 }

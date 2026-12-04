@@ -3,7 +3,7 @@ import { useMotion } from '../hooks/use-motion-context';
 import { useParallax } from '../hooks/use-parallax';
 import { buttonVariants } from './ui/button';
 import { sectionNum } from '../data/sections';
-import { Reveal, TextScramble, Typewriter } from './motion/primitives';
+import { Reveal, TextScramble } from './motion/primitives';
 import { openCommandPalette } from './motion/command-palette';
 
 const PERIPHERAL_NODES = [
@@ -210,7 +210,7 @@ export function Hero() {
           willChange: 'transform',
         }}>
         {/* Meta row */}
-        <Reveal show={booted} variant="fade-left" delay={40} duration={480}>
+        <Reveal show variant="fade-left" delay={0} duration={300}>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-2 mb-8 font-mono text-[11px] tracking-widest uppercase text-text-3">
             <span>
               <b className="text-text-2 font-medium">{sectionNum('hero')}</b> /
@@ -234,44 +234,36 @@ export function Hero() {
         </Reveal>
 
         {/* Name */}
-        <Reveal show={booted} variant="clip-up" delay={110} duration={560}>
-          <h1
-            className="font-mono font-medium leading-[1.02] tracking-[-0.035em] mb-5 text-text"
-            style={{ fontSize: 'clamp(48px, 7.5vw, 96px)' }}>
-            <TextScramble text="Aryan" active={booted} duration={420} onHover />
-            <br />
-            <TextScramble
-              text="Thakur"
-              active={booted}
-              duration={520}
-              delay={90}
-              onHover
-            />
-            <span
-              className="inline-block w-[0.45ch] h-[0.85em] bg-accent align-middle ml-1 translate-y-[-0.05em]"
-              style={{
-                animation: 'blink 1.1s step-end infinite',
-                boxShadow: '0 0 12px rgba(6, 182, 212, 0.5)',
-              }}
-            />
-          </h1>
-        </Reveal>
+        <h1
+          className="font-mono font-medium leading-[1.02] tracking-[-0.035em] mb-5 text-text"
+          style={{ fontSize: 'clamp(48px, 7.5vw, 96px)' }}>
+          <TextScramble text="Aryan" active={booted} duration={260} onHover />
+          <br />
+          <TextScramble
+            text="Thakur"
+            active={booted}
+            duration={320}
+            delay={40}
+            onHover
+          />
+          <span
+            className="inline-block w-[0.45ch] h-[0.85em] bg-accent align-middle ml-1 translate-y-[-0.05em]"
+            style={{
+              animation: 'blink 1.1s step-end infinite',
+              boxShadow: '0 0 12px rgba(6, 182, 212, 0.5)',
+            }}
+          />
+        </h1>
 
         {/* Programmer tagline */}
-        <Reveal show={booted} variant="fade-up" delay={240} duration={520}>
-          <p className="font-mono text-[13px] sm:text-[14px] text-text-2 mb-8 max-w-[600px] leading-relaxed">
-            <span className="text-accent mr-2">//</span>
-            <Typewriter
-              text="Systems-first full stack engineer. Building software that degrades gracefully and survives prod."
-              active={booted}
-              speedMs={16}
-            />
-          </p>
-        </Reveal>
+        <p className="font-mono text-[13px] sm:text-[14px] text-text-2 mb-8 max-w-[600px] leading-relaxed">
+          <span className="text-accent mr-2">//</span>
+          Systems-first full stack engineer. Building software that degrades
+          gracefully and survives prod.
+        </p>
 
         {/* CTAs */}
-        <Reveal show={booted} variant="fade-up" delay={340} duration={520}>
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
             <a
               href="#experience"
               className={buttonVariants({
@@ -305,7 +297,6 @@ export function Hero() {
               <span>for shell commands</span>
             </button>
           </div>
-        </Reveal>
       </div>
 
       {/* Bottom scroll telemetry cue */}

@@ -10,6 +10,7 @@ import { useMotion } from '../hooks/use-motion-context';
 import { useNow } from '../hooks/use-tick';
 import { Reveal, TextScramble } from './motion/primitives';
 import { openCommandPalette } from './motion/command-palette';
+import { triggerSystemGlitch } from './motion/system-glitch';
 
 export function Footer() {
   const { ref, visible } = useInView<HTMLElement>(0.15);
@@ -138,6 +139,13 @@ export function Footer() {
           </span>
 
           <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={triggerSystemGlitch}
+              title="Trigger special system glitch"
+              className="font-mono text-[10px] tracking-[0.12em] text-text-4 hover:text-red bg-transparent border border-border/60 hover:border-red/40 px-2 py-1 rounded-[3px] cursor-pointer transition-colors">
+              ~ 0xDEAD
+            </button>
             <button
               type="button"
               onClick={openCommandPalette}

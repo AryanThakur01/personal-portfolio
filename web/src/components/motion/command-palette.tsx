@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { useMotion } from '../../hooks/use-motion-context';
 import { useBodyScrollLock } from '../../hooks/use-body-scroll-lock';
 import { openAskAryan } from '../ask-aryan/open';
+import { triggerSystemGlitch } from './system-glitch';
 
 const OPEN_EVENT = 'portfolio:open-cmd';
 
@@ -127,6 +128,16 @@ export function CommandPalette() {
           close();
           window.scrollTo({ top: 0, behavior: 'auto' });
           replayBoot();
+        },
+      },
+      {
+        id: 'glitch',
+        cmd: 'fault --glitch',
+        desc: 'Trigger full-page system glitch & recovery prompt',
+        group: 'SYSTEM',
+        run: () => {
+          close();
+          triggerSystemGlitch();
         },
       },
       {

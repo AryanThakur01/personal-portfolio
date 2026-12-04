@@ -9,6 +9,15 @@ export function useTick(ms = 1000) {
   return n;
 }
 
+export function useNow(ms = 60000) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), ms);
+    return () => clearInterval(id);
+  }, [ms]);
+  return now;
+}
+
 export function pad(n: number, len = 2) {
   return String(n).padStart(len, "0");
 }

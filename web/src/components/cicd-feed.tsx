@@ -1,5 +1,7 @@
 import { relTime } from '../hooks/use-tick';
 import { useWorkflowRuns, type RunStatus } from '../hooks/use-workflow-runs';
+import { useInView } from '../hooks/use-in-view';
+import { useMotion } from '../hooks/use-motion-context';
 import { SectionHeader } from './ui/section-header';
 import { sectionEyebrow } from '../data/sections';
 
@@ -35,15 +37,22 @@ function SkeletonRow() {
 
 export function CICDFeed() {
   const { runs, loading, error } = useWorkflowRuns();
+  const { ref, visible } = useInView<HTMLDivElement>(0.12);
+  const { fxEnabled } = useMotion();
 
   return (
     <section id="cicd" className="border-t border-border py-16 sm:py-24">
       <div className="max-w-[1240px] mx-auto px-[22px] sm:px-8">
-        <SectionHeader eyebrow={sectionEyebrow('cicd')} title="Last eight deploys." />
+        <SectionHeader
+          eyebrow={sectionEyebrow('cicd')}
+          title="Last eight deploys."
+        />
 
-        <div className="border border-border bg-bg-card font-mono text-[12px] overflow-hidden">
+        <div
+          ref={ref}
+          className="border border-border bg-bg-card font-mono text-[12px] overflow-hidden">
           {/* Header */}
-          <div className="flex justify-between items-center px-[18px] py-3 border-b border-border bg-bg-elev">
+          <div className="relative flex justify-between items-center px-[18px] py-3 border-b border-border bg-bg-elev overflow-hidden">
             <div className="flex items-center gap-[10px] text-text text-[12px]">
               <span
                 className="w-2 h-2 rounded-full bg-green shrink-0"
@@ -80,48 +89,63 @@ export function CICDFeed() {
             </div>
 
             {/* Loading skeletons */}
-            {loading && Array.from({ length: 8 }).map((_, i) => <SkeletonRow key={i} />)}
+            {loading &&
+              Array.from({ length: 8 }).map((_, i) => <SkeletonRow key={i} />)}
 
             {/* Rows */}
-            {runs?.map((run, i) => (
-              <a
-                key={i}
-                href={`https://github.com/AryanThakur01/personal-portfolio/actions/runs/${run.id}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`grid items-center px-[18px] py-3 border-b border-border last:border-b-0 hover:bg-bg-elev transition-colors duration-150 cursor-pointer ${COL_MIN_W} ${COL_GAP}`}
-                style={{ gridTemplateColumns: COL_WIDTHS }}>
-                <span
-                  className={`inline-flex items-center gap-2 tracking-[0.08em] uppercase text-[10px] ${STATUS_COLOR[run.status]}`}>
+            {runs?.map((run, i) => {
+              const shown = !fxEnabled || visible;
+              return (
+                <a
+                  key={run.id}
+                  href={`https://github.com/AryanThakur01/personal-portfolio/actions/runs/${run.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group relative grid items-center px-[18px] py-3 border-b border-border last:border-b-0 hover:bg-bg-elev transition-colors duration-150 cursor-pointer ${COL_MIN_W} ${COL_GAP}`}
+                  style={{
+                    gridTemplateColumns: COL_WIDTHS,
+                    opacity: shown ? 1 : 0,
+                    transform: shown
+                      ? 'translate3d(0, 0, 0)'
+                      : 'translate3d(-10px, 0, 0)',
+                    transition: fxEnabled
+                      ? `opacity 380ms cubic-bezier(0.22, 1, 0.36, 1) ${i * 45}ms, transform 380ms cubic-bezier(0.22, 1, 0.36, 1) ${i * 45}ms, background-color 150ms`
+                      : 'background-color 150ms',
+                  }}>
                   <span
-                    className="w-2 h-2 rounded-[1px] shrink-0"
-                    style={{
-                      background: 'currentColor',
-                      animation:
-                        run.status === 'build'
-                          ? 'caret 0.9s steps(2) infinite'
-                          : undefined,
-                    }}
-                  />
-                  {STATUS_LABEL[run.status]}
-                </span>
+                    className={`inline-flex items-center gap-2 tracking-[0.08em] uppercase text-[10px] ${STATUS_COLOR[run.status]}`}>
+                    <span
+                      className="w-2 h-2 rounded-[1px] shrink-0"
+                      style={{
+                        background: 'currentColor',
+                        animation:
+                          run.status === 'build'
+                            ? 'caret 0.9s steps(2) infinite'
+                            : undefined,
+                      }}
+                    />
+                    {STATUS_LABEL[run.status]}
+                  </span>
 
-                <span className="flex items-center gap-[10px] text-text min-w-0">
-                  <span className="text-accent shrink-0">{run.hash}</span>
-                  <span className="truncate text-text">{run.msg}</span>
-                </span>
+                  <span className="flex items-center gap-[10px] text-text min-w-0">
+                    <span className="text-accent shrink-0">{run.hash}</span>
+                    <span className="truncate text-text group-hover:text-accent transition-colors duration-150">
+                      {run.msg}
+                    </span>
+                  </span>
 
-                <span className="text-text-3 truncate before:content-['⎇_'] before:text-text-4">
-                  {run.branch}
-                </span>
+                  <span className="text-text-3 truncate before:content-['⎇_'] before:text-text-4">
+                    {run.branch}
+                  </span>
 
-                <span className="text-text-3 text-right">{run.dur}</span>
+                  <span className="text-text-3 text-right">{run.dur}</span>
 
-                <span className="text-text-3 text-right whitespace-nowrap">
-                  {relTime(run.agoMs)}
-                </span>
-              </a>
-            ))}
+                  <span className="text-text-3 text-right whitespace-nowrap">
+                    {relTime(run.agoMs)}
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { buttonVariants } from './ui/button';
 import { sectionNum } from '../data/sections';
 import { Reveal, TextScramble } from './motion/primitives';
 import { openCommandPalette } from './motion/command-palette';
+import { HeroCanvas } from './hero-canvas';
 
 const PERIPHERAL_NODES = [
   {
@@ -203,67 +204,68 @@ export function Hero() {
       <CircuitTraces active={booted} />
 
       <div
-        className="relative z-10 max-w-[1240px] w-full mx-auto px-4 sm:px-8 py-12 sm:py-20"
+        className="relative z-10 max-w-[1240px] w-full mx-auto px-4 sm:px-8 py-12 sm:py-20 grid grid-cols-1 lg:grid-cols-[1fr_430px] items-center gap-12"
         style={{
           transform:
             'translate3d(0, calc(var(--py, 0px) * 0.16), 0)',
           willChange: 'transform',
         }}>
-        {/* Meta row */}
-        <Reveal show variant="fade-left" delay={0} duration={300}>
-          <div className="flex flex-wrap items-center gap-x-7 gap-y-2 mb-8 font-mono text-[11px] tracking-widest uppercase text-text-3">
-            <span>
-              <b className="text-text-2 font-medium">{sectionNum('hero')}</b> /
-              IDENTITY
-            </span>
-            <span>
-              LOC <b className="text-text-2 font-medium">DEHRADUN · IST</b>
-            </span>
-            <span>
-              LOCAL <b className="text-text-2 font-medium">{time}</b>
-            </span>
-            {fxEnabled && (
-              <button
-                type="button"
-                onClick={replayBoot}
-                className="font-mono text-[10px] tracking-[0.14em] uppercase text-text-3 hover:text-accent border border-border hover:border-accent-line px-2 py-0.5 bg-bg-card/70 cursor-pointer transition-colors">
-                ↻ replay boot
-              </button>
-            )}
-          </div>
-        </Reveal>
+        <div>
+          {/* Meta row */}
+          <Reveal show variant="fade-left" delay={0} duration={300}>
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-2 mb-8 font-mono text-[11px] tracking-widest uppercase text-text-3">
+              <span>
+                <b className="text-text-2 font-medium">{sectionNum('hero')}</b>{' '}
+                / IDENTITY
+              </span>
+              <span>
+                LOC <b className="text-text-2 font-medium">DEHRADUN · IST</b>
+              </span>
+              <span>
+                LOCAL <b className="text-text-2 font-medium">{time}</b>
+              </span>
+              {fxEnabled && (
+                <button
+                  type="button"
+                  onClick={replayBoot}
+                  className="font-mono text-[10px] tracking-[0.14em] uppercase text-text-3 hover:text-accent border border-border hover:border-accent-line px-2 py-0.5 bg-bg-card/70 cursor-pointer transition-colors">
+                  ↻ replay boot
+                </button>
+              )}
+            </div>
+          </Reveal>
 
-        {/* Name */}
-        <h1
-          className="font-mono font-medium leading-[1.02] tracking-[-0.035em] mb-5 text-text"
-          style={{ fontSize: 'clamp(48px, 7.5vw, 96px)' }}>
-          <TextScramble text="Aryan" active={booted} duration={260} onHover />
-          <br />
-          <TextScramble
-            text="Thakur"
-            active={booted}
-            duration={320}
-            delay={40}
-            onHover
-          />
-          <span
-            className="inline-block w-[0.45ch] h-[0.85em] bg-accent align-middle ml-1 translate-y-[-0.05em]"
-            style={{
-              animation: 'blink 1.1s step-end infinite',
-              boxShadow: '0 0 12px rgba(6, 182, 212, 0.5)',
-            }}
-          />
-        </h1>
+          {/* Name */}
+          <h1
+            className="font-mono font-medium leading-[1.02] tracking-[-0.035em] mb-5 text-text"
+            style={{ fontSize: 'clamp(48px, 7.5vw, 96px)' }}>
+            <TextScramble text="Aryan" active={booted} duration={260} onHover />
+            <br />
+            <TextScramble
+              text="Thakur"
+              active={booted}
+              duration={320}
+              delay={40}
+              onHover
+            />
+            <span
+              className="inline-block w-[0.45ch] h-[0.85em] bg-accent align-middle ml-1 translate-y-[-0.05em]"
+              style={{
+                animation: 'blink 1.1s step-end infinite',
+                boxShadow: '0 0 12px rgba(6, 182, 212, 0.5)',
+              }}
+            />
+          </h1>
 
-        {/* Programmer tagline */}
-        <p className="font-mono text-[13px] sm:text-[14px] text-text-2 mb-8 max-w-[600px] leading-relaxed">
-          <span className="text-accent mr-2">//</span>
-          Systems-first full stack engineer. Building software that degrades
-          gracefully and survives prod.
-        </p>
+          {/* Programmer tagline */}
+          <p className="font-mono text-[13px] sm:text-[14px] text-text-2 mb-8 max-w-[600px] leading-relaxed">
+            <span className="text-accent mr-2">//</span>
+            Systems-first full stack engineer. Building software that degrades
+            gracefully and survives prod.
+          </p>
 
-        {/* CTAs */}
-        <div className="flex flex-wrap items-center gap-3">
+          {/* CTAs */}
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href="#experience"
               className={buttonVariants({
@@ -297,6 +299,12 @@ export function Hero() {
               <span>for shell commands</span>
             </button>
           </div>
+        </div>
+
+        {/* Desktop right-side interactive 2D canvas */}
+        <div className="hidden lg:block">
+          <HeroCanvas />
+        </div>
       </div>
 
       {/* Bottom scroll telemetry cue */}

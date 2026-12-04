@@ -6,7 +6,8 @@ export interface LabProject {
   pattern: { b: string; rest: string };
   tags: string[];
   live: boolean;
-  demo: string;
+  /** A page URL, or 'ask-aryan' to open the chat widget in place. */
+  demo: string | 'ask-aryan';
   repoUrl: string;
 }
 
@@ -26,5 +27,22 @@ export const LAB: LabProject[] = [
     live: true,
     demo: `${WEBSITE_URL}/notification-fan-out-engine`,
     repoUrl: 'https://github.com/AryanThakur01/notification-engine',
+  },
+  {
+    name: 'Ask Aryan',
+    problem:
+      'A grounded RAG assistant that answers questions about me from my own ' +
+      'documents and nothing else. Questions are embedded with Gemini and matched ' +
+      'against pgvector in Postgres; below a calibrated similarity floor the API ' +
+      'refuses instead of guessing, so off-topic and injection attempts get no ' +
+      'made-up answer. One NestJS Lambda behind a Function URL.',
+    pattern: {
+      b: 'Live',
+      rest: ' — ask it about my work, then try an off-topic question and watch it refuse.',
+    },
+    tags: ['RAG', 'pgvector', 'Gemini', 'Lambda'],
+    live: true,
+    demo: 'ask-aryan',
+    repoUrl: 'https://github.com/AryanThakur01/ask-aryan',
   },
 ];

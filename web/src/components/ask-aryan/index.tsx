@@ -7,6 +7,7 @@ import {
 } from '../../hooks/apis/use-ask-aryan';
 import { MAX_QUESTIONS_PER_SESSION } from './config';
 import { Launcher } from './launcher';
+import { OPEN_ASK_ARYAN_EVENT } from './open';
 import type { ChatMessage } from './message';
 import { Panel } from './panel';
 
@@ -38,6 +39,13 @@ export function AskAryan() {
     setOpen(false);
     // Return focus to where the visitor opened the chat from.
     launcherRef.current?.focus();
+  }, []);
+
+  // Lets other parts of the site (e.g. the systems lab card) open the chat.
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(OPEN_ASK_ARYAN_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_ASK_ARYAN_EVENT, onOpen);
   }, []);
 
   useEffect(() => {
@@ -92,8 +100,7 @@ export function AskAryan() {
     setMessages([]);
   }, [reset]);
 
-  // Switched off (production until the backend is deployed): render nothing
-  // rather than a button that can only ever fail.
+  // Switched off: render nothing rather than a button that can only fail.
   if (!ASK_ARYAN.enabled) return null;
 
   return (

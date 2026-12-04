@@ -12,11 +12,13 @@ export const DEFAULT_QUERY_STALE_TIME = 60 * 1000;
 /**
  * Ask Aryan chat widget: a separate service from the main API.
  *
- * `enabled` is the on/off switch. It stays off in production until the
- * ask-aryan backend is deployed and its Function URL is filled in below;
- * while it is off the widget renders nothing.
+ * `enabled` is the on/off switch; while it is off the widget renders
+ * nothing. Production stays off until the ask-aryan code is deployed to its
+ * Lambda (the function currently serves a 503 placeholder).
  */
 export const ASK_ARYAN = {
   enabled: import.meta.env.DEV,
-  apiUrl: import.meta.env.DEV ? 'http://localhost:3001/api/v1' : '', // TODO: the ask-aryan Lambda Function URL + /api/v1, once deployed
+  apiUrl: import.meta.env.DEV
+    ? 'http://localhost:3001/api/v1'
+    : 'https://swgrjdel7yp5qolcfihvmm3ykm0wotub.lambda-url.ap-south-1.on.aws/api/v1',
 };

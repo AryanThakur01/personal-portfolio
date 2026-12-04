@@ -11,6 +11,7 @@ import { useNow } from '../hooks/use-tick';
 import { Reveal, TextScramble } from './motion/primitives';
 import { openCommandPalette } from './motion/command-palette';
 import { triggerSystemGlitch } from './motion/system-glitch';
+import { sfx } from '../utils/sfx';
 
 export function Footer() {
   const { ref, visible } = useInView<HTMLElement>(0.15);
@@ -148,18 +149,22 @@ export function Footer() {
             </button>
             <button
               type="button"
-              onClick={openCommandPalette}
+              onClick={() => {
+                sfx.navTick();
+                openCommandPalette();
+              }}
               className="font-mono text-[10px] tracking-[0.12em] uppercase text-text-3 hover:text-accent bg-transparent border border-border hover:border-accent-line px-2 py-1 rounded-[3px] cursor-pointer transition-colors">
               ⌘K shell
             </button>
             <button
               type="button"
-              onClick={() =>
+              onClick={() => {
+                sfx.keyClick();
                 window.scrollTo({
                   top: 0,
                   behavior: fxEnabled ? 'smooth' : 'auto',
-                })
-              }
+                });
+              }}
               className="font-mono text-[10px] tracking-[0.12em] uppercase text-text-3 hover:text-accent bg-transparent border border-border hover:border-accent-line px-2 py-1 rounded-[3px] cursor-pointer transition-colors">
               ↑ cd ~
             </button>

@@ -3,6 +3,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { toast } from 'sonner';
 import { useMotion } from '../../hooks/use-motion-context';
 import { useBodyScrollLock } from '../../hooks/use-body-scroll-lock';
+import { sfx } from '../../utils/sfx';
 import { openAskAryan } from '../ask-aryan/open';
 import { triggerSystemGlitch } from './system-glitch';
 
@@ -28,7 +29,8 @@ export function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
-  const { fxEnabled, toggleFx, replayBoot } = useMotion();
+  const { fxEnabled, sfxEnabled, toggleFx, toggleSfx, replayBoot } =
+    useMotion();
 
   const close = useCallback(() => {
     setOpen(false);
@@ -158,6 +160,21 @@ export function CommandPalette() {
         },
       },
       {
+        id: 'sfx',
+        cmd: `audio --${sfxEnabled ? 'mute' : 'enable'}`,
+        desc: sfxEnabled
+          ? 'Mute synthesized terminal audio SFX'
+          : 'Enable Web Audio terminal SFX',
+        group: 'SYSTEM',
+        run: () => {
+          toggleSfx();
+          toast.success(
+            sfxEnabled ? 'Terminal SFX muted' : 'Terminal SFX enabled',
+          );
+          close();
+        },
+      },
+      {
         id: 'email',
         cmd: 'copy --email',
         desc: 'Copy aryan197297@gmail.com to clipboard',
@@ -189,7 +206,16 @@ export function CommandPalette() {
         },
       },
     ],
-    [close, fxEnabled, navigate, replayBoot, scrollTo, toggleFx],
+    [
+      close,
+      fxEnabled,
+      navigate,
+      replayBoot,
+      scrollTo,
+      sfxEnabled,
+      toggleFx,
+      toggleSfx,
+    ],
   );
 
   const filtered = useMemo(() => {
@@ -209,9 +235,11 @@ export function CommandPalette() {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        sfx.navTick();
         setOpen((prev) => !prev);
       } else if (e.key === 'Escape' && open) {
         e.preventDefault();
+        sfx.keyClick();
         close();
       }
     };
@@ -246,14 +274,17 @@ export function CommandPalette() {
   const onInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
+      sfx.keyClick();
       setSelectedIdx((i) => (filtered.length ? (i + 1) % filtered.length : 0));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
+      sfx.keyClick();
       setSelectedIdx((i) =>
         filtered.length ? (i - 1 + filtered.length) % filtered.length : 0,
       );
     } else if (e.key === 'Enter' && filtered[safeIdx]) {
       e.preventDefault();
+      sfx.navTick();
       filtered[safeIdx].run();
     }
   };
@@ -279,6 +310,7 @@ export function CommandPalette() {
             ref={inputRef}
             value={query}
             onChange={(e) => {
+              sfx.keyClick();
               setQuery(e.target.value);
               setSelectedIdx(0);
             }}

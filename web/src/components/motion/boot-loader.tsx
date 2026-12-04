@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMotion } from '../../hooks/use-motion-context';
 import { useBodyScrollLock } from '../../hooks/use-body-scroll-lock';
+import { sfx } from '../../utils/sfx';
 
 interface BootLine {
   ts: string;
@@ -63,10 +64,13 @@ export function BootLoader() {
     setProgress(100);
     setVisibleLines(BOOT_LINES.length);
     setExiting(true);
+    if (bootRun > 0) {
+      sfx.bootBeep();
+    }
     setTimeout(() => {
       finishBoot();
     }, 340);
-  }, [finishBoot]);
+  }, [bootRun, finishBoot]);
 
   useEffect(() => {
     if (booted) return;
@@ -90,6 +94,9 @@ export function BootLoader() {
         setTimeout(() => {
           setVisibleLines(idx + 1);
           setProgress(Math.round(((idx + 1) / BOOT_LINES.length) * 100));
+          if (bootRun > 0) {
+            sfx.keyClick();
+          }
         }, line.delay),
       );
     });

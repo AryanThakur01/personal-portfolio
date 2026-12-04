@@ -2,6 +2,7 @@ import type { GraphNode, EdgeDef } from './data';
 import { edgePath } from './helpers';
 import { useInView } from '../../hooks/use-in-view';
 import { useParallax } from '../../hooks/use-parallax';
+import { sfx } from '../../utils/sfx';
 
 const POSITIONS: Record<string, { x: number; y: number }> = {
   client: { x: 80, y: 80 },
@@ -245,7 +246,10 @@ export function GraphPanel({
               active={node.id === active}
               visible={visible}
               index={i}
-              onSelect={() => onSelect(node.id)}
+              onSelect={() => {
+                sfx.navTick();
+                onSelect(node.id);
+              }}
             />
           ))}
         </svg>

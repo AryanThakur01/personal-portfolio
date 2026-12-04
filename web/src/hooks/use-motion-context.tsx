@@ -5,22 +5,35 @@ import {
   useEffect,
   useState,
 } from 'react';
+import { sfx } from '../utils/sfx';
 
 interface MotionContextValue {
   booted: boolean;
   bootRun: number;
   fxEnabled: boolean;
+  sfxEnabled: boolean;
   reducedMotion: boolean;
   finishBoot: () => void;
   replayBoot: () => void;
   toggleFx: () => void;
+  toggleSfx: () => void;
 }
 
 const MotionContext = createContext<MotionContextValue | null>(null);
+const SFX_STORAGE_KEY = 'portfolio:sfx';
 
 function getSystemReducedMotion(): boolean {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function getInitialSfx(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(SFX_STORAGE_KEY) === 'on';
+  } catch {
+    return false;
+  }
 }
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
@@ -28,6 +41,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     getSystemReducedMotion,
   );
   const [fxOverride, setFxOverride] = useState<boolean | null>(null);
+  const [sfxEnabled, setSfxEnabled] = useState<boolean>(getInitialSfx);
   const [booted, setBooted] = useState<boolean>(getSystemReducedMotion);
   const [bootRun, setBootRun] = useState(0);
 
@@ -47,6 +61,15 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.dataset.fx = fxEnabled ? 'on' : 'off';
   }, [fxEnabled]);
 
+  useEffect(() => {
+    sfx.setEnabled(sfxEnabled);
+    try {
+      window.localStorage.setItem(SFX_STORAGE_KEY, sfxEnabled ? 'on' : 'off');
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+  }, [sfxEnabled]);
+
   const finishBoot = useCallback(() => {
     setBooted(true);
   }, []);
@@ -63,16 +86,27 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     });
   }, [reducedMotion]);
 
+  const toggleSfx = useCallback(() => {
+    const next = !sfxEnabled;
+    sfx.setEnabled(next);
+    if (next) {
+      sfx.navTick();
+    }
+    setSfxEnabled(next);
+  }, [sfxEnabled]);
+
   return (
     <MotionContext.Provider
       value={{
         booted,
         bootRun,
         fxEnabled,
+        sfxEnabled,
         reducedMotion,
         finishBoot,
         replayBoot,
         toggleFx,
+        toggleSfx,
       }}>
       {children}
     </MotionContext.Provider>

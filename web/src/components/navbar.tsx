@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Volume2, VolumeX, X } from 'lucide-react';
 import { buttonVariants } from './ui/button';
 import { Logo } from '../assets/logo';
+import { useMotion } from '../hooks/use-motion-context';
 import { useScrollTelemetry } from '../hooks/use-scroll-telemetry';
+import { sfx } from '../utils/sfx';
 import { openCommandPalette } from './motion/command-palette';
 
 interface INavbarProps {
@@ -11,6 +13,7 @@ interface INavbarProps {
 export function Navbar({ navLinks }: INavbarProps) {
   const [open, setOpen] = useState(false);
   const { percent, active } = useScrollTelemetry();
+  const { sfxEnabled, toggleSfx } = useMotion();
 
   return (
     <>
@@ -63,10 +66,34 @@ export function Navbar({ navLinks }: INavbarProps) {
           </div>
 
           <div className="flex items-center gap-2.5">
+            {/* Opt-in terminal SFX toggle */}
+            <button
+              type="button"
+              onClick={toggleSfx}
+              aria-pressed={sfxEnabled}
+              title={
+                sfxEnabled
+                  ? 'Disable terminal audio SFX'
+                  : 'Enable terminal audio SFX'
+              }
+              className={`inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.08em] uppercase border px-2 py-[5px] rounded-[4px] transition-colors cursor-pointer ${
+                sfxEnabled
+                  ? 'text-accent border-accent-line bg-accent-soft'
+                  : 'text-text-3 hover:text-text-2 border-border hover:border-border-hover bg-bg-elev/60'
+              }`}>
+              {sfxEnabled ? <Volume2 size={12} /> : <VolumeX size={12} />}
+              <span className="hidden sm:inline">
+                {sfxEnabled ? 'sfx:on' : 'sfx:off'}
+              </span>
+            </button>
+
             {/* Command palette trigger */}
             <button
               type="button"
-              onClick={openCommandPalette}
+              onClick={() => {
+                sfx.navTick();
+                openCommandPalette();
+              }}
               title="Open command palette (⌘K)"
               className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-text-3 hover:text-accent border border-border hover:border-accent-line bg-bg-elev/60 px-2 py-[4px] rounded-[4px] transition-colors cursor-pointer">
               <span className="text-accent">›</span>
@@ -126,10 +153,17 @@ export function Navbar({ navLinks }: INavbarProps) {
               type="button"
               onClick={() => {
                 setOpen(false);
+                sfx.navTick();
                 openCommandPalette();
               }}
               className="text-left font-mono text-[15px] text-accent px-3 py-4 border-b border-border bg-transparent border-x-0 border-t-0 cursor-pointer">
               › Command Palette (⌘K)
+            </button>
+            <button
+              type="button"
+              onClick={toggleSfx}
+              className="text-left font-mono text-[15px] text-text-2 px-3 py-4 border-b border-border bg-transparent border-x-0 border-t-0 cursor-pointer">
+              › Terminal Audio: {sfxEnabled ? 'ON' : 'OFF'}
             </button>
             <a
               href="/#contact"

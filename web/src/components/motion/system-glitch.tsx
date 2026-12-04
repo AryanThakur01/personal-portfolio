@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Mail, Wrench, AlertTriangle } from 'lucide-react';
 import { useBodyScrollLock } from '../../hooks/use-body-scroll-lock';
 import { useMotion } from '../../hooks/use-motion-context';
+import { sfx } from '../../utils/sfx';
 import { buttonVariants } from '../ui/button';
 
 const GLITCH_EVENT = 'portfolio:glitch';
@@ -39,6 +40,7 @@ export function SystemGlitch() {
     const onTrigger = () => {
       if (timer) clearTimeout(timer);
       setTriedSelfFix(false);
+      sfx.glitchStatic();
 
       if (reducedMotion) {
         document.documentElement.dataset.glitch = 'crashed';
@@ -168,7 +170,10 @@ export function SystemGlitch() {
           <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-border">
             <button
               type="button"
-              onClick={() => setTriedSelfFix(true)}
+              onClick={() => {
+                sfx.errorBeep();
+                setTriedSelfFix(true);
+              }}
               className={buttonVariants({
                 variant: 'secondary',
                 size: 'sm',

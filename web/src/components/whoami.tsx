@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { useISTClock } from '../hooks/use-ist-clock';
 import { useInView } from '../hooks/use-in-view';
 import { useParallax } from '../hooks/use-parallax';
@@ -17,42 +16,7 @@ function useUptime() {
   return years.toFixed(2) + ' yrs';
 }
 
-function Lightbox({ onClose }: { onClose: () => void }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [onClose]);
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center"
-      style={{ background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(8px)' }}
-      onClick={onClose}
-      aria-modal="true"
-      role="dialog">
-      <img
-        src={assets.profilePicture}
-        alt="Portrait — Aryan Thakur"
-        className="max-h-[90vh] max-w-[90vw] object-contain shadow-2xl animate-drawer-in"
-        style={{ borderRadius: 2 }}
-        onClick={(e) => e.stopPropagation()}
-      />
-      <button
-        onClick={onClose}
-        className="absolute top-5 right-5 font-mono text-[11px] tracking-widest uppercase text-text-3 hover:text-text transition-colors"
-        aria-label="Close">
-        ✕ ESC
-      </button>
-    </div>
-  );
-}
-
-function Portrait({ onOpen }: { onOpen: () => void }) {
+function Portrait() {
   const portraitRef = useParallax<HTMLDivElement>({
     pointer: true,
     trackProgress: true,
@@ -61,13 +25,8 @@ function Portrait({ onOpen }: { onOpen: () => void }) {
   return (
     <div
       ref={portraitRef}
-      className="group relative w-full overflow-hidden cursor-pointer"
-      style={{ aspectRatio: '3 / 4', background: '#0d0d0d' }}
-      onClick={onOpen}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => e.key === 'Enter' && onOpen()}
-      aria-label="View portrait fullscreen">
+      className="group relative w-full overflow-hidden"
+      style={{ aspectRatio: '3 / 4', background: '#0d0d0d' }}>
       <img
         src={assets.profilePicture}
         alt="Portrait — Aryan Thakur"
@@ -188,12 +147,10 @@ function StatGrid({ visible }: { visible: boolean }) {
 }
 
 export function Whoami() {
-  const [lightboxOpen, setLightboxOpen] = useState(false);
   const { ref, visible } = useInView<HTMLDivElement>(0.15);
 
   return (
     <section id="whoami" className="border-t border-border py-16 sm:py-24">
-      {lightboxOpen && <Lightbox onClose={() => setLightboxOpen(false)} />}
       <div className="max-w-[1240px] mx-auto px-[22px] sm:px-8">
         <SectionHeader
           eyebrow={sectionEyebrow('whoami')}
@@ -209,7 +166,7 @@ export function Whoami() {
             <div className="grid grid-cols-1 md:grid-cols-[minmax(260px,_380px)_1fr]">
               {/* Left: portrait */}
               <div className="border-b border-border md:border-b-0 md:border-r">
-                <Portrait onOpen={() => setLightboxOpen(true)} />
+                <Portrait />
               </div>
 
               {/* Right: bio + stats */}

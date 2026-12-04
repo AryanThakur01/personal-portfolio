@@ -1,6 +1,7 @@
 import { SectionHeader } from './ui/section-header';
 import { LAB } from '../data/systems-lab';
 import { sectionEyebrow } from '../data/sections';
+import { openAskAryan } from './ask-aryan/open';
 
 export function SystemsLab() {
   return (
@@ -62,11 +63,20 @@ export function SystemsLab() {
               </div>
 
               <div className="flex gap-[10px] mt-1 pt-3 border-t border-dashed border-border-strong">
-                <a
-                  href={s.demo}
-                  className="no-underline font-mono text-[11px] text-accent inline-flex items-center gap-[6px] hover:opacity-80 transition-opacity">
-                  ▶ Live demo
-                </a>
+                {s.demo === 'ask-aryan' ? (
+                  <button
+                    type="button"
+                    onClick={openAskAryan}
+                    className="bg-transparent border-0 p-0 cursor-pointer font-mono text-[11px] text-accent inline-flex items-center gap-[6px] hover:opacity-80 transition-opacity">
+                    ▶ Live demo
+                  </button>
+                ) : (
+                  <a
+                    href={s.demo}
+                    className="no-underline font-mono text-[11px] text-accent inline-flex items-center gap-[6px] hover:opacity-80 transition-opacity">
+                    ▶ Live demo
+                  </a>
+                )}
                 <a
                   target="_blank"
                   href={s.repoUrl}

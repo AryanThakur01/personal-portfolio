@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { toast } from 'sonner';
 import { useMotion } from '../../hooks/use-motion-context';
+import { useBodyScrollLock } from '../../hooks/use-body-scroll-lock';
 import { openAskAryan } from '../ask-aryan/open';
 
 const OPEN_EVENT = 'portfolio:open-cmd';
@@ -24,6 +25,7 @@ export function CommandPalette() {
   const [query, setQuery] = useState('');
   const [selectedIdx, setSelectedIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const { fxEnabled, toggleFx, replayBoot } = useMotion();
 
@@ -37,18 +39,20 @@ export function CommandPalette() {
     (hash: string) => {
       close();
       const targetId = hash.replace('#', '');
-      const el = document.getElementById(targetId);
-      if (el) {
-        el.scrollIntoView({ behavior: fxEnabled ? 'smooth' : 'auto' });
-      } else {
-        navigate({ to: '/' }).then(() => {
-          setTimeout(() => {
-            document
-              .getElementById(targetId)
-              ?.scrollIntoView({ behavior: fxEnabled ? 'smooth' : 'auto' });
-          }, 80);
-        });
-      }
+      requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: fxEnabled ? 'smooth' : 'auto' });
+        } else {
+          navigate({ to: '/' }).then(() => {
+            setTimeout(() => {
+              document
+                .getElementById(targetId)
+                ?.scrollIntoView({ behavior: fxEnabled ? 'smooth' : 'auto' });
+            }, 80);
+          });
+        }
+      });
     },
     [close, fxEnabled, navigate],
   );
@@ -210,12 +214,21 @@ export function CommandPalette() {
     };
   }, [open, close]);
 
+  useBodyScrollLock(open);
+
   useEffect(() => {
-    if (open) {
-      const id = requestAnimationFrame(() => inputRef.current?.focus());
-      return () => cancelAnimationFrame(id);
-    }
+    if (!open) return;
+    const id = requestAnimationFrame(() => inputRef.current?.focus());
+    return () => cancelAnimationFrame(id);
   }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const activeEl = listRef.current?.querySelector<HTMLElement>(
+      '[data-cmd-active="true"]',
+    );
+    activeEl?.scrollIntoView({ block: 'nearest' });
+  }, [open, safeIdx]);
 
   if (!open) return null;
 
@@ -240,7 +253,7 @@ export function CommandPalette() {
       aria-modal="true"
       aria-label="Command palette"
       onClick={close}
-      className="fixed inset-0 z-[9999998] flex items-start justify-center pt-[14vh] px-4"
+      className="fixed inset-0 z-[9999998] flex items-start justify-center pt-[14vh] px-4 overscroll-contain"
       style={{
         background: 'rgba(5, 6, 8, 0.78)',
         backdropFilter: 'blur(6px)',
@@ -270,7 +283,9 @@ export function CommandPalette() {
         </div>
 
         {/* Results */}
-        <div className="max-h-[340px] overflow-y-auto terminal-scroll divide-y divide-border/50">
+        <div
+          ref={listRef}
+          className="max-h-[340px] overflow-y-auto overscroll-contain terminal-scroll divide-y divide-border/50">
           {filtered.length === 0 ? (
             <div className="px-4 py-8 text-center font-mono text-[12px] text-text-3">
               command not found: `{query}`
@@ -282,6 +297,7 @@ export function CommandPalette() {
                 <button
                   key={item.id}
                   type="button"
+                  data-cmd-active={active ? 'true' : undefined}
                   onMouseEnter={() => setSelectedIdx(idx)}
                   onClick={item.run}
                   className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-4 border-0 cursor-pointer transition-colors duration-100 ${

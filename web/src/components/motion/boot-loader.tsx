@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMotion } from '../../hooks/use-motion-context';
+import { useBodyScrollLock } from '../../hooks/use-body-scroll-lock';
 
 interface BootLine {
   ts: string;
@@ -54,6 +55,8 @@ export function BootLoader() {
   const [exiting, setExiting] = useState(false);
   const finishedRef = useRef(false);
 
+  useBodyScrollLock(!booted && fxEnabled);
+
   const dismiss = useCallback(() => {
     if (finishedRef.current) return;
     finishedRef.current = true;
@@ -73,6 +76,7 @@ export function BootLoader() {
     }
 
     finishedRef.current = false;
+
     const initId = requestAnimationFrame(() => {
       setVisibleLines(0);
       setProgress(0);

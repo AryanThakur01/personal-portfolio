@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ASK_ARYAN_API_URL } from '../../constants';
+import { ASK_ARYAN } from '../../constants';
 import {
   AskAryanError,
   ASK_ARYAN_UNAVAILABLE,
@@ -92,9 +92,9 @@ export function AskAryan() {
     setMessages([]);
   }, [reset]);
 
-  // No API configured (production before the backend is deployed): render
-  // nothing rather than a button that can only ever fail.
-  if (!ASK_ARYAN_API_URL) return null;
+  // Switched off (production until the backend is deployed): render nothing
+  // rather than a button that can only ever fail.
+  if (!ASK_ARYAN.enabled) return null;
 
   return (
     <>

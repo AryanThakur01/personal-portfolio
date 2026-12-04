@@ -21,9 +21,6 @@ env:
   VITE_DEPLOY_ENV: prod
   VITE_BUILD_TIME: ${{ github.event.head_commit.timestamp }}
   VITE_BUILD_BRANCH: ${{ github.ref_name }}
-  # Ask Aryan API base, e.g. https://<function-url>/api/v1. A repo variable, not
-  # a secret: it ships in the bundle anyway. Unset = the chat widget is hidden.
-  VITE_ASK_ARYAN_API_URL: ${{ vars.ASK_ARYAN_API_URL }}
 
 jobs:
   deploy:

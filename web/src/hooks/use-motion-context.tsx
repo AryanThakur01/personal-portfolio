@@ -28,11 +28,11 @@ function getSystemReducedMotion(): boolean {
 }
 
 function getInitialSfx(): boolean {
-  if (typeof window === 'undefined') return false;
+  if (typeof window === 'undefined') return true;
   try {
-    return window.localStorage.getItem(SFX_STORAGE_KEY) === 'on';
+    return window.localStorage.getItem(SFX_STORAGE_KEY) !== 'off';
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -68,6 +68,24 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore storage failures in restricted contexts
     }
+
+    if (!sfxEnabled || typeof window === 'undefined') return;
+
+    const unlockOnce = () => {
+      sfx.unlock();
+    };
+    window.addEventListener('pointerdown', unlockOnce, {
+      once: true,
+      passive: true,
+    });
+    window.addEventListener('keydown', unlockOnce, {
+      once: true,
+      passive: true,
+    });
+    return () => {
+      window.removeEventListener('pointerdown', unlockOnce);
+      window.removeEventListener('keydown', unlockOnce);
+    };
   }, [sfxEnabled]);
 
   const finishBoot = useCallback(() => {
@@ -90,6 +108,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     const next = !sfxEnabled;
     sfx.setEnabled(next);
     if (next) {
+      sfx.unlock();
       sfx.navTick();
     }
     setSfxEnabled(next);

@@ -64,13 +64,11 @@ export function BootLoader() {
     setProgress(100);
     setVisibleLines(BOOT_LINES.length);
     setExiting(true);
-    if (bootRun > 0) {
-      sfx.bootBeep();
-    }
+    sfx.bootBeep();
     setTimeout(() => {
       finishBoot();
     }, 340);
-  }, [bootRun, finishBoot]);
+  }, [finishBoot]);
 
   useEffect(() => {
     if (booted) return;
@@ -94,9 +92,7 @@ export function BootLoader() {
         setTimeout(() => {
           setVisibleLines(idx + 1);
           setProgress(Math.round(((idx + 1) / BOOT_LINES.length) * 100));
-          if (bootRun > 0) {
-            sfx.keyClick();
-          }
+          sfx.keyClick();
         }, line.delay),
       );
     });

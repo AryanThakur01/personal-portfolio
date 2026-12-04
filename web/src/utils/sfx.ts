@@ -1,11 +1,12 @@
 /**
  * Lightweight zero-asset Web Audio API terminal synthesizer.
- * Muted by default; only activates once the user explicitly opts in.
+ * Defaults to enabled; respects user mute preference and browser autoplay rules.
  */
 
 class TerminalSfx {
   private ctx: AudioContext | null = null;
-  private enabled = false;
+  private enabled = true;
+  private unlocked = false;
 
   setEnabled(value: boolean) {
     this.enabled = value;
@@ -15,7 +16,7 @@ class TerminalSfx {
     return this.enabled;
   }
 
-  private getContext(): AudioContext | null {
+  private ensureContext(): AudioContext | null {
     if (!this.enabled || typeof window === 'undefined') return null;
 
     if (!this.ctx) {
@@ -27,11 +28,29 @@ class TerminalSfx {
       this.ctx = new AudioCtx();
     }
 
-    if (this.ctx.state === 'suspended') {
-      this.ctx.resume().catch(() => {});
+    return this.ctx;
+  }
+
+  /** Call from a user gesture handler to unlock suspended Web Audio contexts */
+  unlock() {
+    this.unlocked = true;
+    const ctx = this.ensureContext();
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+  }
+
+  private getContext(): AudioContext | null {
+    const ctx = this.ensureContext();
+    if (!ctx) return null;
+
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+      // Avoid queuing stale oscillator events before first user gesture
+      if (!this.unlocked) return null;
     }
 
-    return this.ctx;
+    return ctx;
   }
 
   /** Crisp mechanical key switch click (~18ms) */

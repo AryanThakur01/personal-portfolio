@@ -10,6 +10,8 @@ export function Toaster() {
     <SonnerToaster
       theme="dark"
       position="bottom-right"
+      // Clears the Ask Aryan launcher, which sits in the same corner.
+      offset={{ bottom: 96 }}
       toastOptions={{
         classNames: {
           toast:

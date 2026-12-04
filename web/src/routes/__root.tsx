@@ -1,4 +1,5 @@
 import { Outlet, createRootRoute } from '@tanstack/react-router';
+import { AskAryan } from '../components/ask-aryan';
 import { TooltipProvider } from '../components/tooltip';
 import { Toaster } from '../components/ui/toaster';
 
@@ -13,6 +14,7 @@ function RootComponent() {
         <Outlet />
       </div>
       <Toaster />
+      <AskAryan />
     </TooltipProvider>
   );
 }

@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { ASK_ARYAN_API_URL } from '../../constants';
+import { ASK_ARYAN } from '../../constants';
 import { _fetch } from '../../utils';
 
 export interface AskAryanResponse {
@@ -43,7 +43,7 @@ async function askAryan({
 }: AskAryanVariables): Promise<AskAryanResponse> {
   let res: Response;
   try {
-    res = await _fetch(`${ASK_ARYAN_API_URL}/chat`, {
+    res = await _fetch(`${ASK_ARYAN.apiUrl}/chat`, {
       method: 'POST',
       body: JSON.stringify({ question }),
       signal,

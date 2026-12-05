@@ -80,8 +80,8 @@ export function Footer() {
               <div className="flex flex-wrap gap-2">
                 {[
                   {
-                    label: '✉ aryan197297@gmail.com',
-                    href: 'mailto:aryan197297@gmail.com',
+                    label: '✉ aryantechstack@gmail.com',
+                    href: 'mailto:aryantechstack@gmail.com',
                   },
                   {
                     label: '↗ github.com/AryanThakur01',

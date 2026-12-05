@@ -15,4 +15,4 @@ export const SUGGESTED_QUESTIONS = [
   'What has he built on AWS?',
 ];
 
-export const CONTACT_EMAIL = 'aryan197297@gmail.com';
+export const CONTACT_EMAIL = 'aryantechstack@gmail.com';

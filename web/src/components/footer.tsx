@@ -92,6 +92,7 @@ export function Footer() {
                     href: 'https://linkedin.com/in/aryanthakur010',
                   },
                   { label: '↗ /resume.pdf', href: assets.resume },
+                  { label: '↗ /services.pdf', href: assets.servicesCatalogue },
                 ].map(({ label, href }) => (
                   <a
                     key={label}

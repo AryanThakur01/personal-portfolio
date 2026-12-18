@@ -27,6 +27,30 @@ function getSystemReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+const NO_BOOT_PATHS = new Set(['/resume', '/services']);
+
+/**
+ * The boot loader plays on a first visit or a reload only. Moving between
+ * pages of this site (full-page <a href> loads included) skips it.
+ */
+function shouldSkipBoot(): boolean {
+  if (getSystemReducedMotion()) return true;
+  if (typeof window === 'undefined') return false;
+  // Full-screen document pages cover the loader, so it would only be heard.
+  const path = window.location.pathname.replace(/\/+$/, '');
+  if (NO_BOOT_PATHS.has(path)) return true;
+  try {
+    const nav = performance.getEntriesByType('navigation')[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    if (nav?.type === 'reload') return false;
+    if (!document.referrer) return false;
+    return new URL(document.referrer).origin === window.location.origin;
+  } catch {
+    return false;
+  }
+}
+
 function getInitialSfx(): boolean {
   if (typeof window === 'undefined') return true;
   try {
@@ -42,7 +66,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   );
   const [fxOverride, setFxOverride] = useState<boolean | null>(null);
   const [sfxEnabled, setSfxEnabled] = useState<boolean>(getInitialSfx);
-  const [booted, setBooted] = useState<boolean>(getSystemReducedMotion);
+  const [booted, setBooted] = useState<boolean>(shouldSkipBoot);
   const [bootRun, setBootRun] = useState(0);
 
   const fxEnabled = fxOverride !== null ? fxOverride : !reducedMotion;

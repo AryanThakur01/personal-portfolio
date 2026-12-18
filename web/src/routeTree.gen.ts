@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ServicesIndexRouteImport } from './routes/services/index'
+import { Route as ResumeIndexRouteImport } from './routes/resume/index'
 import { Route as NotificationFanOutEngineIndexRouteImport } from './routes/notification-fan-out-engine/index'
 import { Route as FitnessRoutineIndexRouteImport } from './routes/fitness-routine/index'
 import { Route as SecretFlowersIndexRouteImport } from './routes/secret/flowers/index'
@@ -17,6 +19,16 @@ import { Route as SecretFlowersIndexRouteImport } from './routes/secret/flowers/
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResumeIndexRoute = ResumeIndexRouteImport.update({
+  id: '/resume/',
+  path: '/resume/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotificationFanOutEngineIndexRoute =
@@ -40,12 +52,16 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/fitness-routine/': typeof FitnessRoutineIndexRoute
   '/notification-fan-out-engine/': typeof NotificationFanOutEngineIndexRoute
+  '/resume/': typeof ResumeIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/secret/flowers/': typeof SecretFlowersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/fitness-routine': typeof FitnessRoutineIndexRoute
   '/notification-fan-out-engine': typeof NotificationFanOutEngineIndexRoute
+  '/resume': typeof ResumeIndexRoute
+  '/services': typeof ServicesIndexRoute
   '/secret/flowers': typeof SecretFlowersIndexRoute
 }
 export interface FileRoutesById {
@@ -53,6 +69,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/fitness-routine/': typeof FitnessRoutineIndexRoute
   '/notification-fan-out-engine/': typeof NotificationFanOutEngineIndexRoute
+  '/resume/': typeof ResumeIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/secret/flowers/': typeof SecretFlowersIndexRoute
 }
 export interface FileRouteTypes {
@@ -61,18 +79,24 @@ export interface FileRouteTypes {
     | '/'
     | '/fitness-routine/'
     | '/notification-fan-out-engine/'
+    | '/resume/'
+    | '/services/'
     | '/secret/flowers/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/fitness-routine'
     | '/notification-fan-out-engine'
+    | '/resume'
+    | '/services'
     | '/secret/flowers'
   id:
     | '__root__'
     | '/'
     | '/fitness-routine/'
     | '/notification-fan-out-engine/'
+    | '/resume/'
+    | '/services/'
     | '/secret/flowers/'
   fileRoutesById: FileRoutesById
 }
@@ -80,6 +104,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FitnessRoutineIndexRoute: typeof FitnessRoutineIndexRoute
   NotificationFanOutEngineIndexRoute: typeof NotificationFanOutEngineIndexRoute
+  ResumeIndexRoute: typeof ResumeIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
   SecretFlowersIndexRoute: typeof SecretFlowersIndexRoute
 }
 
@@ -90,6 +116,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resume/': {
+      id: '/resume/'
+      path: '/resume'
+      fullPath: '/resume/'
+      preLoaderRoute: typeof ResumeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/notification-fan-out-engine/': {
@@ -120,6 +160,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FitnessRoutineIndexRoute: FitnessRoutineIndexRoute,
   NotificationFanOutEngineIndexRoute: NotificationFanOutEngineIndexRoute,
+  ResumeIndexRoute: ResumeIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
   SecretFlowersIndexRoute: SecretFlowersIndexRoute,
 }
 export const routeTree = rootRouteImport

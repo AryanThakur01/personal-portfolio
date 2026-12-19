@@ -2,6 +2,12 @@ import { Hero } from '../components/hero';
 import { Navbar } from '../components/navbar';
 import { SystemHealth } from '../components/system-health';
 import { createFileRoute } from '@tanstack/react-router';
+import { lazy, Suspense } from 'react';
+import { useMotion } from '../hooks/use-motion-context';
+import { CursorHud } from '../components/motion/cursor-hud';
+import { SectionRail } from '../components/motion/section-rail';
+
+const CodeUniverse = lazy(() => import('../components/motion/code-universe'));
 import { Whoami } from '../components/whoami';
 import { ArchitectureGraph } from '../components/arch-graph';
 import { Experience } from '../components/experience';
@@ -42,10 +48,18 @@ const NAV_LINKS = [
 ];
 
 function RouteComponent() {
+  const { fxEnabled } = useMotion();
   return (
     <>
+      {fxEnabled && (
+        <Suspense fallback={null}>
+          <CodeUniverse />
+        </Suspense>
+      )}
+      <CursorHud />
+      <SectionRail />
       <Navbar navLinks={NAV_LINKS} />
-      <main>
+      <main className="relative z-[1]">
         <Hero />
         <SystemHealth />
         {SECTIONS.filter(({ id }) => id !== 'hero').map(({ id }) => {

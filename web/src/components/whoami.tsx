@@ -158,11 +158,10 @@ export function Whoami() {
         />
 
         {/* Main card */}
-        <Reveal show={visible} variant="fade-up" duration={560}>
+        <Reveal show={visible} variant="flip" duration={800}>
           <div
             ref={ref}
-            className="border border-border overflow-hidden"
-            style={{ background: '#0d0d0d' }}>
+            className="glass border border-border overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-[minmax(260px,_380px)_1fr]">
               {/* Left: portrait */}
               <div className="border-b border-border md:border-b-0 md:border-r">

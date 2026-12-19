@@ -16,7 +16,7 @@ export function ArchitectureGraph() {
         <SectionHeader eyebrow={sectionEyebrow('arch')} title="What you're looking at, drawn as a graph." />
 
         {/* Graph + drawer — stacked on mobile, side-by-side on desktop */}
-        <div className="border border-border bg-bg-card overflow-hidden flex flex-col md:grid"
+        <div className="glass border border-border overflow-hidden flex flex-col md:grid"
           style={{ gridTemplateColumns: '1fr 360px' }}>
           <GraphPanel
             nodes={NODES}

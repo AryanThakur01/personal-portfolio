@@ -15,7 +15,7 @@ export function CapabilityMap() {
           {CAPABILITIES.map((c) => (
             <div
               key={c.n}
-              className="bg-bg-card p-[28px_24px_22px] flex flex-col min-h-[280px] hover:bg-bg-elev transition-colors duration-200">
+              className="glass glass-hover p-[28px_24px_22px] flex flex-col min-h-[280px] transition-colors duration-200">
               <div className="font-mono text-[10px] tracking-[0.15em] text-text-4 mb-[18px]">
                 {c.n}
               </div>

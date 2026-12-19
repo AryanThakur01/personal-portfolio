@@ -3,9 +3,8 @@ import { useMotion } from '../hooks/use-motion-context';
 import { useParallax } from '../hooks/use-parallax';
 import { buttonVariants } from './ui/button';
 import { sectionNum } from '../data/sections';
-import { Reveal, TextScramble } from './motion/primitives';
-import { openCommandPalette } from './motion/command-palette';
-import { HeroCanvas } from './hero-canvas';
+import { Reveal, TextScramble, useMagnetic } from './motion/primitives';
+import { CvSplitButton } from './cv-split-button';
 
 const PERIPHERAL_NODES = [
   {
@@ -131,7 +130,8 @@ function CircuitTraces({ active }: { active: boolean }) {
           strokeDasharray="900"
           strokeDashoffset={active ? 0 : 900}
           style={{
-            transition: 'stroke-dashoffset 1200ms cubic-bezier(0.22, 1, 0.36, 1) 120ms',
+            transition:
+              'stroke-dashoffset 1200ms cubic-bezier(0.22, 1, 0.36, 1) 120ms',
           }}
         />
         <path
@@ -141,7 +141,8 @@ function CircuitTraces({ active }: { active: boolean }) {
           strokeDasharray="900"
           strokeDashoffset={active ? 0 : 900}
           style={{
-            transition: 'stroke-dashoffset 1200ms cubic-bezier(0.22, 1, 0.36, 1) 240ms',
+            transition:
+              'stroke-dashoffset 1200ms cubic-bezier(0.22, 1, 0.36, 1) 240ms',
           }}
         />
       </g>
@@ -189,6 +190,7 @@ function CircuitTraces({ active }: { active: boolean }) {
 export function Hero() {
   const time = useISTClock();
   const { booted, replayBoot, fxEnabled } = useMotion();
+  const ctaExperience = useMagnetic<HTMLAnchorElement>(0.3);
   const parallaxRef = useParallax<HTMLElement>({
     pointer: true,
     trackProgress: true,
@@ -198,16 +200,15 @@ export function Hero() {
     <section
       ref={parallaxRef}
       id="top"
-      className="relative min-h-[calc(100vh-3rem)] flex flex-col justify-center overflow-hidden bg-bg">
+      className="relative min-h-[calc(100vh-3rem)] flex flex-col justify-center overflow-hidden bg-transparent">
       <GridBackground />
       <ParallaxCodeFragments />
       <CircuitTraces active={booted} />
 
       <div
-        className="relative z-10 max-w-[1240px] w-full mx-auto px-4 sm:px-8 py-12 sm:py-20 grid grid-cols-1 lg:grid-cols-[1fr_430px] items-center gap-12"
+        className="relative z-10 max-w-[1240px] w-full mx-auto px-4 sm:px-8 py-12 sm:py-20 grid grid-cols-1 items-center gap-12"
         style={{
-          transform:
-            'translate3d(0, calc(var(--py, 0px) * 0.16), 0)',
+          transform: 'translate3d(0, calc(var(--py, 0px) * 0.16), 0)',
           willChange: 'transform',
         }}>
         <div>
@@ -238,7 +239,14 @@ export function Hero() {
           {/* Name */}
           <h1
             className="font-mono font-medium leading-[1.02] tracking-[-0.035em] mb-5 text-text"
-            style={{ fontSize: 'clamp(48px, 7.5vw, 96px)' }}>
+            style={{
+              fontSize: 'clamp(48px, 7.5vw, 96px)',
+              transform:
+                'perspective(800px) rotateY(calc(var(--mx, 0) * 7deg)) rotateX(calc(var(--my, 0) * -6deg))',
+              textShadow:
+                'calc(var(--mx, 0) * -4px) calc(var(--my, 0) * -2px) 0 rgba(239, 68, 68, 0.45), calc(var(--mx, 0) * 4px) calc(var(--my, 0) * 2px) 0 rgba(6, 182, 212, 0.55)',
+              willChange: 'transform',
+            }}>
             <TextScramble text="Aryan" active={booted} duration={260} onHover />
             <br />
             <TextScramble
@@ -266,10 +274,12 @@ export function Hero() {
 
           {/* CTAs */}
           <div className="flex flex-wrap items-center gap-3">
+            <CvSplitButton />
             <a
+              ref={ctaExperience}
               href="#experience"
               className={buttonVariants({
-                variant: 'primary',
+                variant: 'secondary',
                 className: 'group',
               })}>
               View Experience{' '}
@@ -277,33 +287,7 @@ export function Hero() {
                 →
               </span>
             </a>
-            <a
-              href="#infra"
-              className={buttonVariants({
-                variant: 'secondary',
-                className: 'group',
-              })}>
-              View Infrastructure{' '}
-              <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                ↗
-              </span>
-            </a>
-            <button
-              type="button"
-              onClick={openCommandPalette}
-              className="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] text-text-3 hover:text-accent px-3 py-[10px] border border-dashed border-border hover:border-accent-line rounded-[4px] bg-transparent cursor-pointer transition-colors">
-              <span>Press</span>
-              <kbd className="text-text-2 bg-bg-elev px-1.5 py-0.5 border border-border rounded-[2px]">
-                ⌘K
-              </kbd>
-              <span>for shell commands</span>
-            </button>
           </div>
-        </div>
-
-        {/* Desktop right-side interactive 2D canvas */}
-        <div className="hidden lg:block">
-          <HeroCanvas />
         </div>
       </div>
 

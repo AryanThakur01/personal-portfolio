@@ -39,7 +39,11 @@ export function Footer() {
       ref={ref}
       id="contact"
       className="relative border-t border-border overflow-hidden"
-      style={{ padding: '60px 0 40px', background: '#0a0a0a' }}>
+      style={{
+        // Bottom padding clears the fixed Ask Aryan launcher and scene HUD
+        padding: '60px 0 calc(128px + env(safe-area-inset-bottom, 0px))',
+        background: 'rgba(10,10,10,0.55)',
+      }}>
       {/* Subtle parallax horizon glow */}
       <div
         ref={bgRef}

@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useInView } from '../../hooks/use-in-view';
 import { useMotion } from '../../hooks/use-motion-context';
 import { cn } from '../../utils';
+import { pulseFrom } from './universe-bus';
 
-export type RevealVariant = 'fade-up' | 'fade-left' | 'clip-up' | 'scale';
+export type RevealVariant = 'fade-up' | 'fade-left' | 'clip-up' | 'scale' | 'flip';
 
 interface RevealProps {
   children: React.ReactNode;
@@ -33,6 +34,11 @@ const HIDDEN_STYLE: Record<RevealVariant, React.CSSProperties> = {
     opacity: 0,
     transform: 'scale(0.96) translate3d(0, 8px, 0)',
   },
+  flip: {
+    opacity: 0,
+    transform: 'perspective(1100px) rotateX(-22deg) translate3d(0, 36px, -60px)',
+    transformOrigin: '50% 0%',
+  },
 };
 
 const VISIBLE_STYLE: Record<RevealVariant, React.CSSProperties> = {
@@ -52,6 +58,11 @@ const VISIBLE_STYLE: Record<RevealVariant, React.CSSProperties> = {
   scale: {
     opacity: 1,
     transform: 'scale(1) translate3d(0, 0, 0)',
+  },
+  flip: {
+    opacity: 1,
+    transform: 'perspective(1100px) rotateX(0deg) translate3d(0, 0, 0)',
+    transformOrigin: '50% 0%',
   },
 };
 
@@ -239,21 +250,80 @@ export function SpotlightCard({
   children,
   className,
   onMouseMove,
+  onMouseLeave,
+  onMouseEnter,
+  tilt = true,
   ...rest
-}: SpotlightCardProps) {
+}: SpotlightCardProps & { tilt?: boolean }) {
+  const { fxEnabled } = useMotion();
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    const el = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    el.style.setProperty('--mx', `${x}px`);
+    el.style.setProperty('--my', `${y}px`);
+    if (tilt && fxEnabled) {
+      const px = x / rect.width - 0.5;
+      const py = y / rect.height - 0.5;
+      el.style.transform = `perspective(900px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 10).toFixed(2)}deg) translateZ(0)`;
+    }
     onMouseMove?.(e);
+  };
+
+  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.currentTarget.style.transform = '';
+    onMouseLeave?.(e);
+  };
+
+  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (fxEnabled) pulseFrom(e.currentTarget);
+    onMouseEnter?.(e);
   };
 
   return (
     <div
-      className={cn('spotlight-card', className)}
+      className={cn('spotlight-card', tilt && 'tilt-card', className)}
       onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      onMouseEnter={handleMouseEnter}
       {...rest}>
       {children}
     </div>
   );
+}
+
+/**
+ * Magnetic hover: the element leans toward the cursor while hovered.
+ * Returns a ref to attach to any element (links, buttons).
+ */
+export function useMagnetic<T extends HTMLElement>(strength = 0.3) {
+  const ref = useRef<T>(null);
+  const { fxEnabled } = useMotion();
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !fxEnabled) return;
+    if (!window.matchMedia?.('(pointer: fine)').matches) return;
+
+    const onMove = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      el.style.transform = `translate3d(${(dx * strength).toFixed(1)}px, ${(dy * strength).toFixed(1)}px, 0)`;
+    };
+    const onLeave = () => {
+      el.style.transform = '';
+    };
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerleave', onLeave);
+    return () => {
+      el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerleave', onLeave);
+      el.style.transform = '';
+    };
+  }, [fxEnabled, strength]);
+
+  return ref;
 }

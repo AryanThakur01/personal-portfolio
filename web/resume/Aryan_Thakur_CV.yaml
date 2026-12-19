@@ -1,0 +1,128 @@
+# Source for web/src/assets/resume.pdf (served at /resume and by "Download CV").
+# Rebuild with:  ./web/resume/build.sh
+# Format: RenderCV v1 (https://docs.rendercv.com), sb2nov theme.
+cv:
+  name: Aryan Thakur
+  email: aryantechstack@gmail.com
+  phone: tel:+91-80770-02445
+  website: https://aryanthakur.dev/
+  social_networks:
+    - network: LinkedIn
+      username: aryan-thakur-73b251250
+    - network: GitHub
+      username: AryanThakur01
+  sections:
+    Professional Summary:
+      - '**Startup-oriented Full Stack Engineer** with 3 years shipping **production apps** end to end with **TypeScript, Node.js,
+        React, Next.js and AWS**. Strong in **backend systems, REST APIs, databases, CI/CD and RAG**.'
+    # sb2nov prints `position` bold on the first line and `company` italic below it.
+    # The original layout has the employer on top, so the values are swapped on purpose.
+    Experience:
+      - company: Software Engineer
+        position: Blinker Technology
+        location: Hong Kong (Remote)
+        start_date: 2024-06
+        end_date: present
+        highlights:
+          - Shipped **10+ features** end to end for a **KaiOS crypto wallet** (**200K+ users**, **$1.5M funded**), including
+            **Fonbnk payments**, **Ding recharges** and **BNB Chain + TRON**.
+          - Built features for a ticketing platform (web + app) with **30K+ users** and **2K+ app downloads**, and its
+            **React Native** chat with **200+ active users**.
+          - 'Built **AWS infrastructure with Terraform** across **3 environments**, with **CI/CD** from day one: **5-6 minute
+            deploys** with **zero downtime** (new Docker container up before the old one stops), plus monitoring.'
+          - Built a **serverless video pipeline** (**FFmpeg on Lambda**, **HLS streaming via CloudFront**) for long-form video
+            (**10+ minute** uploads).
+          - Built **per-client SSO (OIDC and SAML)**, **billing** and a **partner API** for a resume builder SaaS with **10+ paying
+            customers** and its first API partner live.
+      - company: Full-Stack Developer
+        position: Devneural Solutions
+        location: Delhi, India (Remote)
+        start_date: 2024-04
+        end_date: 2024-05
+        highlights:
+          - Built a **Next.js + Supabase** app with secure **REST APIs**, **PostgreSQL schemas, functions and triggers**, auth,
+            third-party integrations and cron workflows.
+      - company: Freelance / Contract Work
+        position: Self-employed
+        location: Remote
+        start_date: 2023-10
+        end_date: 2024-03
+        highlights:
+          - Built and maintained **Shopify applications** with backend integrations, REST APIs and **web analytics tracking**.
+      - company: Front-end Engineer
+        position: Arterns Technologies
+        location: Dehradun, India (Remote)
+        start_date: 2023-06
+        end_date: 2023-09
+        highlights:
+          - Built modular **React + TypeScript** UIs with code-splitting, lazy loading and responsive, accessible design.
+    Projects:
+      - name: 'Whisper Room | End-to-End Encrypted Chat | [Code](https://github.com/AryanThakur01/whisper-room) · [Infra](https://github.com/AryanThakur01/infrastructure/tree/main/whisper-room)
+          · [Live](https://whisper.aryanthakur.dev)'
+        highlights:
+          - Implemented the **Signal Protocol from scratch** (**X3DH + Double Ratchet**) for account-less, link-based 1:1 chat;
+            every message gets a fresh key (**forward secrecy**) and the relay only holds ciphertext it cannot read.
+          - '**Node.js WebSocket** relay on **AWS Lightsail**, provisioned with **Terraform** and **Ansible** and deployed on
+            every push; keys and messages persist in IndexedDB under a non-exportable browser key.'
+      - name: 'Ask Aryan | RAG-Powered Portfolio Assistant | [Code](https://github.com/AryanThakur01/ask-aryan) · [Live](https://www.aryanthakur.dev/)'
+        highlights:
+          - Integrated a **RAG assistant** into my portfolio, using document chunking, **Gemini embeddings** and cosine-similarity
+            retrieval with calibrated thresholds.
+          - Used **Supabase pgvector** for vector search, with source citations and off-topic question handling.
+      - name: 'Notification Fan-Out Engine | [Code](https://github.com/AryanThakur01/notification-engine) · [Infra](https://github.com/AryanThakur01/infrastructure/tree/main/notification-engine)
+          · [Live](https://www.aryanthakur.dev/notification-fan-out-engine)'
+        highlights:
+          - Built a self-hosted **AWS notification engine** provisioned with **Terraform**; a **NestJS** API routes requests to three
+            priority **SQS queues** with dead-letter queues.
+          - '**Lambda** workers deliver webhooks with per-queue concurrency caps and **DynamoDB-backed idempotency**.'
+    Skills and Technologies:
+      - label: Languages & Frontend
+        details: TypeScript, JavaScript (ES6+), React, Next.js, React Native, Redux, Tailwind CSS
+      - label: Backend
+        details: Node.js, Express.js, NestJS, REST APIs, WebSockets, JWT, SSO (OIDC, SAML), Microservices, RAG
+      - label: Databases & Cloud
+        details: PostgreSQL, MongoDB, Supabase, pgvector, DynamoDB, AWS (Lambda, ECS, SQS, S3, CloudFront), Terraform, Ansible,
+          Docker, CI/CD
+    Education:
+      - institution: Graphic Era Hill University
+        area: 'B.Tech in Computer Science and Engineering | CGPA: 7.62/10'
+        start_date: 2022-09
+        end_date: 2026-06
+design:
+  theme: sb2nov
+  font: Latin Modern Serif
+  font_size: 10pt
+  page_size: letterpaper
+  color: '#1f5fa6'
+  disable_external_link_icons: true
+  disable_page_numbering: true
+  disable_last_updated_date: true
+  header_font_size: 22 pt
+  text_alignment: justified
+  separator_between_connections: ''
+  use_icons_for_connections: true
+  margins:
+    page:
+      top: 0.9 cm
+      bottom: 0.9 cm
+      left: 1 cm
+      right: 1 cm
+    section_title:
+      top: 0.15 cm
+      bottom: 0.12 cm
+    entry_area:
+      left_and_right: 0.2 cm
+      vertical_between: 0.12 cm
+      date_and_location_width: 4.5 cm
+    highlights_area:
+      top: 0.06 cm
+      left: 0.4 cm
+      vertical_between_bullet_points: 0.04 cm
+    header:
+      vertical_between_name_and_connections: 0.2 cm
+      bottom: 0.2 cm
+      horizontal_between_connections: 0.5 cm
+locale_catalog:
+  phone_number_format: international
+  date_style: MONTH_ABBREVIATION YEAR
+  to: '-'

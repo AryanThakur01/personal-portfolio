@@ -32,7 +32,7 @@ export function ArchDrawer({ node, className = '' }: ArchDrawerProps) {
   const { metrics, loading } = useNodeMetrics(node.id);
 
   return (
-    <div className={`bg-bg-card p-[28px_26px] flex flex-col gap-[18px] overflow-y-auto ${className}`}>
+    <div className={`bg-transparent p-[28px_26px] flex flex-col gap-[18px] overflow-y-auto ${className}`}>
       <div key={node.id} className="animate-drawer-in flex flex-col gap-[18px]">
         <div className="flex items-center justify-between">
           <h4 className="m-0 font-mono font-medium text-[15px] text-text">{node.label}</h4>

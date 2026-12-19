@@ -50,9 +50,9 @@ export function CICDFeed() {
 
         <div
           ref={ref}
-          className="border border-border bg-bg-card font-mono text-[12px] overflow-hidden">
+          className="glass border border-border font-mono text-[12px] overflow-hidden">
           {/* Header */}
-          <div className="relative flex justify-between items-center px-[18px] py-3 border-b border-border bg-bg-elev overflow-hidden">
+          <div className="relative flex justify-between items-center px-[18px] py-3 border-b border-border bg-bg-elev/50 overflow-hidden">
             <div className="flex items-center gap-[10px] text-text text-[12px]">
               <span
                 className="w-2 h-2 rounded-full bg-green shrink-0"
@@ -101,7 +101,7 @@ export function CICDFeed() {
                   href={`https://github.com/AryanThakur01/personal-portfolio/actions/runs/${run.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group relative grid items-center px-[18px] py-3 border-b border-border last:border-b-0 hover:bg-bg-elev transition-colors duration-150 cursor-pointer ${COL_MIN_W} ${COL_GAP}`}
+                  className={`group relative grid items-center px-[18px] py-3 border-b border-border last:border-b-0 hover:bg-white/[0.035] transition-colors duration-150 cursor-pointer ${COL_MIN_W} ${COL_GAP}`}
                   style={{
                     gridTemplateColumns: COL_WIDTHS,
                     opacity: shown ? 1 : 0,

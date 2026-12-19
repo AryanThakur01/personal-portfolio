@@ -21,11 +21,11 @@ export function SystemsLab() {
             <Reveal
               key={s.name}
               show={visible}
-              variant="fade-up"
-              delay={i * 80}
-              duration={500}
+              variant="flip"
+              delay={i * 110}
+              duration={750}
               className="flex">
-              <SpotlightCard className="group w-full border border-border bg-bg-card p-[22px_22px_18px] flex flex-col gap-[14px] hover:border-border-hover hover:bg-bg-elev transition-all duration-200 relative">
+              <SpotlightCard className="glass glass-hover group w-full border border-border p-[22px_22px_18px] flex flex-col gap-[14px] hover:border-border-hover transition-all duration-200 relative">
                 {/* Top corner accent */}
                 <span
                   aria-hidden="true"

@@ -178,7 +178,7 @@ export function GraphPanel({
       className="relative overflow-hidden"
       style={{
         background:
-          'radial-gradient(circle at 50% 50%, rgba(6,182,212,0.05) 0%, transparent 50%), #111111',
+          'radial-gradient(circle at 50% 50%, rgba(6,182,212,0.05) 0%, transparent 50%)',
       }}>
       <div
         ref={parallaxRef}

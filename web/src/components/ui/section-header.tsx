@@ -30,7 +30,7 @@ export function SectionHeader({
             <TextScramble text={eyebrow} active={visible} duration={360} />
           </div>
         </Reveal>
-        <Reveal show={visible} variant="clip-up" delay={70} duration={500}>
+        <Reveal show={visible} variant="flip" delay={70} duration={700}>
           <h2 className="font-mono font-medium text-[26px] tracking-[-0.01em] mt-3 mb-0 text-text">
             {title}
           </h2>

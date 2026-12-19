@@ -21,7 +21,8 @@ function ExperienceRow({
   return (
     <div
       ref={ref}
-      className={`group relative grid grid-cols-1 sm:grid-cols-[220px_1fr_auto] transition-colors duration-200 hover:bg-bg-card/60 ${
+      data-exp-row
+      className={`group relative grid grid-cols-1 sm:grid-cols-[220px_1fr_auto] transition-colors duration-200 hover:bg-white/[0.03] ${
         index !== 0 ? 'border-t border-border' : ''
       }`}>
       {/* Subtle left accent bar on hover */}
@@ -172,6 +173,9 @@ export function Experience() {
 
     if (!fxEnabled) {
       el.style.setProperty('--exp-p', '1');
+      el.querySelectorAll<HTMLElement>('[data-exp-row]').forEach((row) => {
+        row.style.transform = '';
+      });
       return;
     }
 
@@ -186,6 +190,15 @@ export function Experience() {
           ? Math.min(1, Math.max(0, (anchor - rect.top) / rect.height))
           : 0;
       el.style.setProperty('--exp-p', p.toFixed(4));
+
+      // 3D "drum": rows tilt away as they leave the viewport centre,
+      // and sit perfectly flat (fully readable) in the middle.
+      el.querySelectorAll<HTMLElement>('[data-exp-row]').forEach((row) => {
+        const r = row.getBoundingClientRect();
+        const n = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh * 0.75)));
+        const eased = Math.sign(n) * n * n;
+        row.style.transform = `perspective(1400px) rotateX(${(-eased * 10).toFixed(2)}deg) translateZ(${(-Math.abs(eased) * 30).toFixed(1)}px)`;
+      });
     };
 
     const schedule = () => {
@@ -210,7 +223,7 @@ export function Experience() {
           title="The full track record."
         />
 
-        <div ref={containerRef} className="relative border border-border">
+        <div ref={containerRef} className="glass relative border border-border">
           {/* Continuous scroll-drawn cyan spine aligned with the 52px timeline track */}
           <div
             aria-hidden="true"

@@ -13,7 +13,7 @@ export function CaseStudies() {
           {CASES.map((c, i) => (
             <article
               key={i}
-              className="border border-border bg-bg-card grid grid-cols-1 md:grid-cols-[1.05fr_1fr] overflow-hidden"
+              className="glass border border-border grid grid-cols-1 md:grid-cols-[1.05fr_1fr] overflow-hidden"
               style={{ minHeight: 420 }}>
               {/* Left */}
               <div className="p-[34px_36px] flex flex-col gap-5 border-b md:border-b-0 md:border-r border-border">

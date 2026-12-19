@@ -6,6 +6,9 @@ import { useBodyScrollLock } from '../../hooks/use-body-scroll-lock';
 import { sfx } from '../../utils/sfx';
 import { openAskAryan } from '../ask-aryan/open';
 import { triggerSystemGlitch } from './system-glitch';
+import { unlock } from './achievements';
+import { openAchievements } from './achievements-dialog';
+import { universe } from './universe-bus';
 
 const OPEN_EVENT = 'portfolio:open-cmd';
 
@@ -139,7 +142,50 @@ export function CommandPalette() {
         group: 'SYSTEM',
         run: () => {
           close();
+          unlock('chaos');
           triggerSystemGlitch();
+        },
+      },
+      {
+        id: 'scene-next',
+        cmd: 'scene --next',
+        desc: 'Re-assemble the 3D backdrop into the next structure',
+        group: 'SYSTEM',
+        shortcut: ']',
+        run: () => {
+          close();
+          universe({ type: 'cycle', dir: 1 });
+        },
+      },
+      {
+        id: 'bigbang',
+        cmd: 'scene --big-bang',
+        desc: 'Blow the glyph universe apart and watch it rebuild',
+        group: 'SYSTEM',
+        shortcut: 'B',
+        run: () => {
+          close();
+          universe({ type: 'explode' });
+        },
+      },
+      {
+        id: 'achievements',
+        cmd: 'cat achievements.log',
+        desc: 'See which hidden achievements you have unlocked',
+        group: 'SYSTEM',
+        run: () => {
+          close();
+          openAchievements();
+        },
+      },
+      {
+        id: 'overdrive',
+        cmd: 'sudo scene --overdrive',
+        desc: 'Rainbow hyperspace for 10 seconds (no cheat code required)',
+        group: 'SYSTEM',
+        run: () => {
+          close();
+          universe({ type: 'hyper', seconds: 10 });
         },
       },
       {
@@ -230,6 +276,10 @@ export function CommandPalette() {
   }, [commands, query]);
 
   const safeIdx = filtered.length > 0 ? Math.min(selectedIdx, filtered.length - 1) : 0;
+
+  useEffect(() => {
+    if (open) unlock('palette');
+  }, [open]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

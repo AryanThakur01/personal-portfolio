@@ -71,7 +71,7 @@ export function SystemHealth() {
     <div
       ref={ref}
       id="status"
-      className="relative border-y border-border bg-bg-card overflow-hidden">
+      className="glass relative border-y border-border overflow-hidden">
       {/* Subtle NOC telemetry radar sweep along top border */}
       {fxEnabled && (
         <div
@@ -92,7 +92,7 @@ export function SystemHealth() {
         <Reveal show={visible} variant="fade-up" delay={0} duration={420}>
           <StatusHeader
             stats={headerStats}
-            className={`${DESKTOP_CELL} bg-bg flex flex-col justify-center h-full`}
+            className={`${DESKTOP_CELL} bg-bg/40 flex flex-col justify-center h-full`}
           />
         </Reveal>
 
@@ -143,7 +143,7 @@ export function SystemHealth() {
       <div className="md:hidden">
         <StatusHeader
           stats={headerStats}
-          className="bg-bg px-4 py-3.5 border-b border-border flex flex-col gap-1"
+          className="bg-bg/40 px-4 py-3.5 border-b border-border flex flex-col gap-1"
         />
 
         <div className="grid grid-cols-2">

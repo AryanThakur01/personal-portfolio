@@ -29,6 +29,23 @@ export const LAB: LabProject[] = [
     repoUrl: 'https://github.com/AryanThakur01/notification-engine',
   },
   {
+    name: 'Whisper Room',
+    problem:
+      'End-to-end encrypted 1:1 chat on the Signal Protocol: X3DH to agree keys and a ' +
+      'Double Ratchet that gives every message a fresh key, so the server only ever ' +
+      'relays ciphertext it cannot read. No accounts; a share link carries the key ' +
+      'fingerprint, and both people can compare a safety code. A Node relay on ' +
+      'Lightsail, provisioned with Terraform and Ansible, deployed on every push.',
+    pattern: {
+      b: 'Live',
+      rest: ' — start a chat, open the link in another browser, and compare the safety codes.',
+    },
+    tags: ['Signal Protocol', 'Double Ratchet', 'E2EE', 'WebSockets'],
+    live: true,
+    demo: 'https://whisper.aryanthakur.dev',
+    repoUrl: 'https://github.com/AryanThakur01/whisper-room',
+  },
+  {
     name: 'Ask Aryan',
     problem:
       'A grounded RAG assistant that answers questions about me from my own ' +

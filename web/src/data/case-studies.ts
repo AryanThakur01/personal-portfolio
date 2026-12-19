@@ -14,35 +14,37 @@ export const CASES: CaseStudy[] = [
   {
     company: 'Personal project',
     role: 'Built and run by me',
-    period: 'Dec 2026',
-    title: 'Running Whisper Room on a $7 server, deployed on every push.',
+    period: 'May — Dec 2026',
+    title: 'One Terraform repo behind everything I run.',
     problem:
-      "Whisper Room's relay keeps WebSocket connections open and remembers who's in " +
-      'which chat in memory, so Lambda was out. I wanted one small server I fully ' +
-      "control, without having to babysit it. It's a single Lightsail box in Mumbai. " +
-      'Caddy serves the app and proxies the relay, Terraform creates everything in ' +
-      'AWS, Ansible sets up the machine, and pushing to prod is the whole release process.',
+      'Everything live on this site comes from one infrastructure repo: this portfolio ' +
+      'on S3 and CloudFront, Ask Aryan on Lambda, the notification engine on SQS, ' +
+      'Lambda and DynamoDB, and Whisper Room on a Lightsail server. Four very ' +
+      'different setups, so I wanted them to share the boring parts (state, deploys, ' +
+      'safety checks) and never be able to break each other.',
     outcomes: [
-      ['$7', 'a month'],
+      ['4', 'live systems'],
       ['0', 'AWS keys in GitHub'],
-      ['~3m', 'push to live'],
+      ['68', 'commits since May'],
     ],
     decisions: [
-      'No AWS keys in GitHub. The workflow logs in through OIDC, and the role it gets can do exactly one thing: fetch an SSH login for this server.',
-      "No permanent SSH key either. Lightsail hands out a certificate that expires on its own, and the deploy checks the server's host key instead of trusting whatever answers.",
-      'Migrations run on the server, right before the new release goes live. That way the database password only lives in one file on that machine.',
-      'Every release gets its own folder, and a symlink points at the live one. I keep the last three, so going back is a single command.',
-      "The security headers come from the same file the app uses in development, so production can't quietly drift.",
+      'Each system gets the compute that fits it: static files on a CDN, request and response on Lambda, fan-out through SQS with a dead-letter queue after three tries, and a real server only where WebSockets need one.',
+      "Every project has its own folder and its own state file in one encrypted, versioned S3 bucket, so a mistake in one can't touch the others.",
+      'Before Terraform runs anything, a small script checks the AWS account and region. A wrong profile fails right there instead of creating things in the wrong place.',
+      'No AWS keys in GitHub. There is one OIDC provider, and each deploy role trusts only the prod branch and can do one narrow thing: upload the site, update a Lambda, or fetch an SSH login for one server.',
+      'I moved state locking from a DynamoDB table to S3\'s own lock file as I added projects. One less thing to pay for and look after.',
     ],
-    tenx: "The relay keeps chat state in memory, so that's the first thing to change: move it to Redis and run a few relays behind a load balancer that keeps each chat on one of them. I'd put the frontend on S3 and CloudFront, and switch releases blue-green, because right now a deploy drops every open socket for a second.",
+    tenx: "Pull the repeated pieces (the backend, the OIDC roles, the account check) into shared modules, run terraform plan on every pull request with the result posted as a comment, and add drift detection, so a change someone makes in the console shows up the next morning instead of whenever I happen to notice.",
     diagram: `flowchart TD
-  G[push to prod] --> CI[GitHub Actions<br/>checks + build]
-  CI -->|OIDC| AWS[short-lived<br/>SSH certificate]
-  AWS --> AN[Ansible deploy]
-  AN -->|migrate| DB[(Supabase)]
-  AN -->|switch release| CA[Caddy · HTTPS]
-  CA --> WEB[web app]
-  CA --> RL[Node relay]
-  RL --> DB`,
+  TF[Terraform] --> ST[(S3 state<br/>one file per project)]
+  GH[push to prod] -->|OIDC| IAM[narrow deploy roles]
+  TF --> P[Portfolio<br/>S3 + CloudFront]
+  TF --> A[Ask Aryan<br/>Lambda]
+  TF --> N[Notification engine<br/>SQS + Lambda + DynamoDB]
+  TF --> W[Whisper Room<br/>Lightsail + Ansible]
+  IAM --> P
+  IAM --> A
+  IAM --> N
+  IAM --> W`,
   },
 ];

@@ -7,7 +7,7 @@ export function CaseStudies() {
   return (
     <section id="work" className="border-t border-border py-16 sm:py-24">
       <div className="max-w-[1240px] mx-auto px-[22px] sm:px-8">
-        <SectionHeader eyebrow={sectionEyebrow('work')} title="Three things I helped build at scale." />
+        <SectionHeader eyebrow={sectionEyebrow('work')} title="How I run what I build." />
 
         <div className="flex flex-col gap-6">
           {CASES.map((c, i) => (

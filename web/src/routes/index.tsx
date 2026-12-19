@@ -10,7 +10,7 @@ import { Footer } from '../components/footer';
 import { SECTIONS, type SectionId } from '../data/sections';
 // import { CapabilityMap } from './components/capability-map';
 import { SystemsLab } from '../components/systems-lab';
-// import { CaseStudies } from './components/case-studies';
+import { CaseStudies } from '../components/case-studies';
 
 export const Route = createFileRoute('/')({
   component: RouteComponent,
@@ -25,10 +25,9 @@ const SECTION_COMPONENTS: Record<SectionId, React.ComponentType> = {
 
   // stack:      CapabilityMap,
   lab: SystemsLab,
-  // work:       CaseStudies,
   // Currently Disabled In progresss sections, but we want to keep the ids in the SECTIONS array for future use.
   stack: () => <></>,
-  work: () => <></>,
+  work: CaseStudies,
 
   contact: Footer,
 };
@@ -38,6 +37,7 @@ const NAV_LINKS = [
   { label: 'About', href: '#whoami' },
   { label: 'Experience', href: '#experience' },
   { label: 'Lab', href: '#lab' },
+  { label: 'Work', href: '#work' },
   { label: '/infra', href: '#infra' },
 ];
 

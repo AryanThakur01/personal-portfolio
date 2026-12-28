@@ -68,7 +68,7 @@ export const ROLES: Role[] = [
       'Developed and maintained Shopify applications with backend integration and REST APIs.',
       'Implemented web analytics tracking to improve user insights and system performance.',
     ],
-    stack : [ 'SHOPIFY', 'AWS', 'LAMBDA', 'S3', 'ML' ],
+    stack : [ 'SHOPIFY', 'REST', 'ANALYTICS' ],
     caseStudy : false,
   },
   {

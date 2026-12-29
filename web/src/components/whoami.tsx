@@ -1,20 +1,12 @@
 import { useISTClock } from '../hooks/use-ist-clock';
 import { useInView } from '../hooks/use-in-view';
 import { useParallax } from '../hooks/use-parallax';
-import { useNow } from '../hooks/use-tick';
 import { SectionHeader } from './ui/section-header';
 import { sectionEyebrow } from '../data/sections';
 import { assets } from '../assets';
 import { Reveal, Typewriter } from './motion/primitives';
 
-const START_DATE = new Date('2023-06-01T00:00:00Z').getTime();
 const TAGS = ['SYSTEMS', 'INFRA', 'DISTRIBUTED', 'DX'];
-
-function useUptime() {
-  const now = useNow(60000);
-  const years = (now - START_DATE) / (1000 * 60 * 60 * 24 * 365.25);
-  return years.toFixed(2) + ' yrs';
-}
 
 function Portrait() {
   const portraitRef = useParallax<HTMLDivElement>({
@@ -72,10 +64,9 @@ function Portrait() {
 
 function StatGrid({ visible }: { visible: boolean }) {
   const clock = useISTClock();
-  const uptime = useUptime();
 
   const stats = [
-    { label: 'UPTIME', value: uptime, accent: true },
+    { label: 'SINCE', value: '2023', accent: true },
     { label: 'LOCATION', value: 'Dehradun, IN' },
     { label: 'LOCAL TIME (IST)', value: clock },
     { label: 'TIMEZONE', value: 'IST · UTC+5:30' },

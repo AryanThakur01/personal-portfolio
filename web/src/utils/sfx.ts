@@ -1,11 +1,11 @@
 /**
  * Lightweight zero-asset Web Audio API terminal synthesizer.
- * Defaults to enabled; respects user mute preference and browser autoplay rules.
+ * Defaults to disabled; respects the user's sfx preference and browser autoplay rules.
  */
 
 class TerminalSfx {
   private ctx: AudioContext | null = null;
-  private enabled = true;
+  private enabled = false;
   private unlocked = false;
 
   setEnabled(value: boolean) {

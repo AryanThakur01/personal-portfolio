@@ -266,10 +266,14 @@ export function Hero() {
           </h1>
 
           {/* Programmer tagline */}
-          <p className="font-mono text-[13px] sm:text-[14px] text-text-2 mb-8 max-w-[600px] leading-relaxed">
+          <p className="font-mono text-[13px] sm:text-[14px] text-text-2 mb-3 max-w-[600px] leading-relaxed">
             <span className="text-accent mr-2">//</span>
             Systems-first full stack engineer. Building software that degrades
             gracefully and survives prod.
+          </p>
+          <p className="font-mono text-[12px] sm:text-[13px] text-text-3 mb-8 max-w-[600px] leading-relaxed">
+            Building software since 2023, full-time at Blinker Technology since
+            June 2024. Open to full-time roles. Can join immediately.
           </p>
 
           {/* CTAs */}

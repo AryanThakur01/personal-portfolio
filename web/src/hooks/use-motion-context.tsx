@@ -52,11 +52,11 @@ function shouldSkipBoot(): boolean {
 }
 
 function getInitialSfx(): boolean {
-  if (typeof window === 'undefined') return true;
+  if (typeof window === 'undefined') return false;
   try {
-    return window.localStorage.getItem(SFX_STORAGE_KEY) !== 'off';
+    return window.localStorage.getItem(SFX_STORAGE_KEY) === 'on';
   } catch {
-    return true;
+    return false;
   }
 }
 

@@ -37,10 +37,7 @@ function ExperienceRow({
           <span className="block font-mono text-[12px] text-text-2 tracking-[-0.01em] leading-[1.5]">
             {role.period}
           </span>
-          <span className="block font-mono text-[10px] text-text-3 mt-[5px] tracking-[0.06em]">
-            {role.duration}
-          </span>
-          <span className="block font-mono text-[10px] text-text-3 mt-[4px] tracking-[0.04em]">
+          <span className="block font-mono text-[10px] text-text-3 mt-[5px] tracking-[0.04em]">
             {role.location}
           </span>
         </Reveal>
@@ -103,7 +100,7 @@ function ExperienceRow({
                 }`}
               />
               <span className="font-mono text-[11px] text-text-3 tracking-[0.06em]">
-                {role.period} · {role.duration}
+                {role.period}
               </span>
             </div>
 
